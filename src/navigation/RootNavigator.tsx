@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {
@@ -45,6 +47,7 @@ import type { RootStackParamList } from './types';
 import { AuthNavigator, MainTabNavigator, ListingPostNavigator } from './navigators';
 import { MaintenanceGate } from './components/MaintenanceGate';
 import { navigationRef } from './navigationRef';
+import { syncLandlordVerificationDraft } from '../features/auth/services/landlordVerificationDraft';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -54,6 +57,27 @@ export const RootNavigator = () => {
 
   useChatRealtime(isAuthenticated ? (user?.id ?? null) : null);
   usePushRegistration(isAuthenticated ? (user?.id ?? null) : null);
+
+  useEffect(() => {
+    if (!isAuthenticated || user?.role !== 'landlord') return;
+
+    const sync = () => {
+      void syncLandlordVerificationDraft(user.id);
+    };
+
+    sync();
+    const network = NetInfo.addEventListener((state) => {
+      if (state.isConnected) sync();
+    });
+    const app = AppState.addEventListener('change', (state) => {
+      if (state === 'active') sync();
+    });
+
+    return () => {
+      network();
+      app.remove();
+    };
+  }, [isAuthenticated, user?.id, user?.role]);
 
   const showSplash = !isInitialized || !isSplashDone;
 

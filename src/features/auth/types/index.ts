@@ -32,7 +32,8 @@ export interface Profile {
   fullAddress?: string | null;
   interestedAreas: string[];
   role: UserRole;
-  verificationStatus?: 'pending_verification' | 'verified' | null;
+  verificationStatus?: 'pending_verification' | 'pending_review' | 'rejected' | 'verified' | null;
+  verificationReviewReason?: string | null;
   stats: {
     savedRooms: number;
     appointments: number;
