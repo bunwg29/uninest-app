@@ -108,6 +108,16 @@ export const ProfileScreen = () => {
           <Button variant="outline" size="md" fullWidth onPress={() => profileQuery.refetch()}>
             Thử lại
           </Button>
+          {isLandlord ? (
+            <Button
+              variant="outline"
+              size="md"
+              fullWidth
+              onPress={() => navigation.navigate('LandlordVerification')}
+            >
+              Mở hồ sơ xác minh
+            </Button>
+          ) : null}
         </View>
       ) : isAuthenticated && user && profile ? (
         <View>
@@ -171,13 +181,18 @@ export const ProfileScreen = () => {
                       tone: ICON_TONES.AMBER,
                       onPress: () => navigation.navigate('Main', { screen: 'Appointments' }),
                     },
-                    ...(profile.verificationStatus === 'pending_verification'
+                    ...(profile.verificationStatus !== 'verified'
                       ? [
                           {
                             label: 'Xác minh tài khoản Chủ trọ',
                             icon: ShieldCheck,
                             tone: ICON_TONES.RED,
-                            detail: 'Chờ xác minh',
+                            detail:
+                              profile.verificationStatus === 'pending_review'
+                                ? 'Chờ Admin duyệt'
+                                : profile.verificationStatus === 'rejected'
+                                  ? 'Cần gửi lại'
+                                  : 'Chưa nộp',
                             onPress: () => navigation.navigate('LandlordVerification'),
                           },
                         ]

@@ -190,7 +190,10 @@ export const authService = {
   },
 
   async submitLandlordVerification(payload: {
+    submissionId: string;
+    fullName: string;
     identityNumber: string;
+    documentImageKey: string;
     provinceCode?: string;
     wardCode?: string;
     streetAddress?: string;
@@ -233,6 +236,16 @@ export const authService = {
 
   async changePassword(payload: ChangePasswordPayload): Promise<void> {
     await apiClient.post('/users/me/change-password', payload);
+  },
+
+  async presignLandlordVerification(fileName: string, contentType: string, fileSize: number) {
+    const response = await apiClient.post('/profile/landlord-verification/presign', {
+      fileName,
+      contentType,
+      fileSize,
+    });
+
+    return unwrapApiData<{ uploadUrl: string; key: string; expiresIn: number }>(response.data);
   },
 
   async logout(): Promise<void> {

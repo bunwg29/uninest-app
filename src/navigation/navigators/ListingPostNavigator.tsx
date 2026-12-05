@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -34,13 +35,22 @@ export const ListingPostNavigator = () => {
     queryKey: ['profile'],
     queryFn: authService.getProfile,
     enabled: isAuthenticated && isLandlord,
+    refetchOnMount: 'always',
   });
 
   if (!isAuthenticated || !isLandlord) {
     return null;
   }
 
-  if (profileQuery.data?.verificationStatus === 'pending_verification') {
+  if (profileQuery.isPending) {
+    return (
+      <View>
+        <ActivityIndicator />
+      </View>
+    );
+  }
+
+  if (profileQuery.data?.verificationStatus !== 'verified') {
     return <LandlordVerificationScreen />;
   }
 

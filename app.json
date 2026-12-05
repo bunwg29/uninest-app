@@ -7,14 +7,16 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "deploymentTarget": "15.5"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.kabun.uninestfe"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -29,7 +31,23 @@
       ],
       "expo-video",
       "expo-notifications",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "rn-mlkit-ocr",
+        {
+          "ocrModels": ["latin"],
+          "ocrUseBundled": true
+        }
+      ],
+      "./plugins/withWorkManagerKeepRule",
+      "./plugins/withLocalHttp",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "UniNest cần quyền chọn ảnh giấy tờ để nộp hồ sơ xác minh.",
+          "cameraPermission": "UniNest cần quyền chụp ảnh giấy tờ để nộp hồ sơ xác minh."
+        }
+      ]
     ]
   }
 }

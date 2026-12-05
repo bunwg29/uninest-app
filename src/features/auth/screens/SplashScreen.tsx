@@ -8,7 +8,7 @@ import { ScreenContainer, Typography } from '@ui';
 import type { AuthStackParamList, RootStackParamList } from '@navigation';
 import { useAuth } from '../hooks';
 
-const APP_LOGO = require('../../../../assets/logo.png');
+const APP_LOGO = require('../../../../assets/logo.jpg');
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList & RootStackParamList>;
 
